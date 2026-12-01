@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     max_upload_mb: int = 5
     allowed_extensions: str = "pdf,docx"
     upload_dir: str = "data/uploads"
+    semantic_enabled: bool = True
 
     llm_provider: str = "gemini"
     gemini_api_key: str = ""

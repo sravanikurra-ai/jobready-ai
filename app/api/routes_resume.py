@@ -58,8 +58,9 @@ def get_resume(resume_id: ResumeId) -> ParsedResume:
 
 @router.delete("/{resume_id}")
 def delete_resume(resume_id: ResumeId) -> dict:
-    """Privacy endpoint: permanently deletes the stored resume data."""
+    """Privacy endpoint: permanently deletes the stored resume AND its ATS reports."""
     if not storage.delete_parsed(resume_id):
         raise HTTPException(status_code=404, detail="Resume not found.")
-    logger.info("Deleted resume id=%s", resume_id)
+    reports = storage.delete_reports_for_resume(resume_id)
+    logger.info("Deleted resume id=%s (and %d ATS reports)", resume_id, reports)
     return {"deleted": True}

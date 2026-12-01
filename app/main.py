@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 
+from app.api.routes_ats import router as ats_router
 from app.api.routes_health import router as health_router
 from app.api.routes_jd import router as jd_router
 from app.api.routes_resume import router as resume_router
@@ -47,6 +48,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(resume_router)
     app.include_router(jd_router)
+    app.include_router(ats_router)
     return app
 
 

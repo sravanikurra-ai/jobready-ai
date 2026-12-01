@@ -16,7 +16,7 @@
     "SQL", "MySQL", "PostgreSQL|Postgres", "MongoDB|Mongo", "Redis", "SQLite",
     "!Oracle|Oracle DB|Oracle Database", "NoSQL", "Elasticsearch", "Cassandra", "DynamoDB",
     "Firebase", "SQL Server|MSSQL|Microsoft SQL Server",
-    "Vector Databases|vector database|vector db", "DBMS|Database Management"
+    "Vector Databases|vector database|vector db|Chroma DB|ChromaDB|Chroma"
   ],
   "cloud_devops": [
     "AWS|Amazon Web Services", "Azure|Microsoft Azure", "GCP|Google Cloud|Google Cloud Platform",

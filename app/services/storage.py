@@ -1,11 +1,12 @@
 """Save, load and delete parsed resumes and job descriptions.
 File-based for now; a database comes in Phase 9."""
-
+import json
 import re
 import uuid
 from pathlib import Path
 
 from app.config import get_settings
+from app.schemas.ats import ATSReport
 from app.schemas.jd import ParsedJD
 from app.schemas.resume import ParsedResume
 
@@ -69,3 +70,38 @@ def delete_jd(jd_id: str) -> bool:
         path.unlink()
         return True
     return False
+# ---------- ATS reports ----------
+ATS_PREFIX = "ats_"
+
+
+def save_report(report: ATSReport) -> None:
+    path = _path(report.report_id, ATS_PREFIX)
+    path.write_text(report.model_dump_json(indent=2), encoding="utf-8")
+
+
+def load_report(report_id: str) -> ATSReport | None:
+    path = _path(report_id, ATS_PREFIX)
+    if not path.exists():
+        return None
+    return ATSReport.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def delete_report(report_id: str) -> bool:
+    path = _path(report_id, ATS_PREFIX)
+    if path.exists():
+        path.unlink()
+        return True
+    return False
+
+
+def delete_reports_for_resume(resume_id: str) -> int:
+    """Privacy: a report quotes resume lines, so it must go when the resume goes."""
+    removed = 0
+    for path in Path(get_settings().upload_dir).glob(f"{ATS_PREFIX}*.json"):
+        try:
+            if json.loads(path.read_text(encoding="utf-8")).get("resume_id") == resume_id:
+                path.unlink()
+                removed += 1
+        except (OSError, ValueError):
+            continue
+    return removed
