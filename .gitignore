@@ -17,3 +17,7 @@ chroma_db/
 # OS / editor
 .DS_Store
 .vscode/
+
+# Never commit resumes
+*.pdf
+*.docx
