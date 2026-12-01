@@ -1,0 +1,34 @@
+{
+  "official_docs": [
+    "python.org", "docker.com", "kubernetes.io", "aws.amazon.com", "learn.microsoft.com",
+    "azure.microsoft.com", "cloud.google.com", "developers.google.com", "pytorch.org",
+    "tensorflow.org", "scikit-learn.org", "pandas.pydata.org", "numpy.org", "scipy.org",
+    "matplotlib.org", "huggingface.co", "fastapi.tiangolo.com", "palletsprojects.com",
+    "djangoproject.com", "git-scm.com", "docs.github.com", "docs.gitlab.com",
+    "postgresql.org", "dev.mysql.com", "sqlite.org", "mongodb.com", "redis.io",
+    "langchain.com", "pinecone.io", "faiss.ai", "spacy.io", "nltk.org", "trychroma.com",
+    "mlflow.org", "hashicorp.com", "terraform.io", "jenkins.io", "grafana.com",
+    "prometheus.io", "apache.org", "elastic.co", "snowflake.com", "getdbt.com",
+    "react.dev", "nodejs.org", "developer.mozilla.org", "typescriptlang.org", "vuejs.org",
+    "angular.dev", "spring.io", "kotlinlang.org", "rust-lang.org", "go.dev", "ansible.com",
+    "selenium.dev", "pytest.org", "playwright.dev", "postman.com", "openai.com"
+  ],
+  "free_learning": [
+    "kaggle.com", "freecodecamp.org", "nptel.ac.in", "swayam.gov.in", "skillbuilder.aws",
+    "cloudskillsboost.google", "coursera.org", "edx.org", "deeplearning.ai", "fast.ai",
+    "cs50.harvard.edu", "ocw.mit.edu", "khanacademy.org", "roadmap.sh"
+  ],
+  "tutorial_sites": [
+    "w3schools.com", "geeksforgeeks.org", "realpython.com", "tutorialspoint.com",
+    "digitalocean.com", "baeldung.com"
+  ],
+  "notes": {
+    "coursera.org": "Many courses are free to audit, but certificates are usually paid. Check the page.",
+    "edx.org": "Many courses are free to audit, but certificates are usually paid. Check the page.",
+    "nptel.ac.in": "Course content is free; the certificate exam may have a fee. Check the current course page.",
+    "skillbuilder.aws": "Some content is free and some needs a subscription. Check the page.",
+    "cloudskillsboost.google": "Some content is free and some uses paid credits. Check the page.",
+    "geeksforgeeks.org": "Beginner-friendly but quality varies. Cross-check with the official docs.",
+    "w3schools.com": "Beginner-friendly but quality varies. Cross-check with the official docs."
+  }
+}

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from app.config import get_settings
 from app.schemas.ats import ATSReport
+from app.schemas.gap import Roadmap
 from app.schemas.jd import ParsedJD
 from app.schemas.resume import ParsedResume
 
@@ -94,10 +95,10 @@ def delete_report(report_id: str) -> bool:
     return False
 
 
-def delete_reports_for_resume(resume_id: str) -> int:
-    """Privacy: a report quotes resume lines, so it must go when the resume goes."""
+def _delete_for_resume(prefix: str, resume_id: str) -> int:
+    """Delete every derived file (prefix_*.json) that belongs to this resume."""
     removed = 0
-    for path in Path(get_settings().upload_dir).glob(f"{ATS_PREFIX}*.json"):
+    for path in Path(get_settings().upload_dir).glob(f"{prefix}*.json"):
         try:
             if json.loads(path.read_text(encoding="utf-8")).get("resume_id") == resume_id:
                 path.unlink()
@@ -105,3 +106,36 @@ def delete_reports_for_resume(resume_id: str) -> int:
         except (OSError, ValueError):
             continue
     return removed
+
+
+def delete_reports_for_resume(resume_id: str) -> int:
+    """Privacy: a report quotes resume lines, so it must go when the resume goes."""
+    return _delete_for_resume(ATS_PREFIX, resume_id)
+
+
+# ---------- roadmaps ----------
+ROAD_PREFIX = "road_"
+
+
+def save_roadmap(roadmap: Roadmap) -> None:
+    path = _path(roadmap.roadmap_id, ROAD_PREFIX)
+    path.write_text(roadmap.model_dump_json(indent=2), encoding="utf-8")
+
+
+def load_roadmap(roadmap_id: str) -> Roadmap | None:
+    path = _path(roadmap_id, ROAD_PREFIX)
+    if not path.exists():
+        return None
+    return Roadmap.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def delete_roadmap(roadmap_id: str) -> bool:
+    path = _path(roadmap_id, ROAD_PREFIX)
+    if path.exists():
+        path.unlink()
+        return True
+    return False
+
+
+def delete_roadmaps_for_resume(resume_id: str) -> int:
+    return _delete_for_resume(ROAD_PREFIX, resume_id)

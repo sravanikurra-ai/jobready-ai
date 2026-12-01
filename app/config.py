@@ -22,6 +22,16 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_model: str = "gemini-flash-latest"
     groq_api_key: str = ""
+    groq_model: str = "llama-3.3-70b-versatile"
+    ollama_url: str = "http://localhost:11434"
+    ollama_model: str = "llama3.2"
+    llm_timeout_seconds: int = 60
+
+    web_provider: str = "ddgs"
+    verify_links: bool = True
+    mcp_search_command: str = "uvx"
+    mcp_search_args: str = "duckduckgo-mcp-server"
+    mcp_search_tool: str = "search"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
