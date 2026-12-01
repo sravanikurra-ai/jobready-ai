@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Data & privacy: user resumes must NEVER be committed
+data/uploads/*
+!data/uploads/.gitkeep
+*.db
+chroma_db/
+
+# OS / editor
+.DS_Store
+.vscode/
