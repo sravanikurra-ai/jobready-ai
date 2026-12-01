@@ -1,0 +1,81 @@
+{
+  "language": [
+    "Python|python3", "Java", "JavaScript|!JS|ecmascript", "TypeScript", "C++|cpp",
+    "C#|csharp", "!C|C programming|C language", "!Go|Golang", "Rust", "Kotlin", "!Swift",
+    "PHP", "Ruby", "!R|R programming|R language", "Scala", "MATLAB", "Dart",
+    "Bash|Shell scripting|shell script", "HTML|HTML5", "CSS|CSS3"
+  ],
+  "framework": [
+    "!React|ReactJS|React.js", "React Native", "Angular|AngularJS", "Vue.js|!Vue|VueJS",
+    "Next.js|NextJS", "Node.js|NodeJS|Node js", "Express.js|ExpressJS", "Django", "Flask",
+    "FastAPI", "!Spring|Spring Boot|Spring Framework", "Laravel", "Bootstrap",
+    "Tailwind CSS|Tailwind", "jQuery", "Flutter", ".NET|dotnet|.NET Core",
+    "ASP.NET|ASP.NET Core", "Android", "iOS", "Redux"
+  ],
+  "database": [
+    "SQL", "MySQL", "PostgreSQL|Postgres", "MongoDB|Mongo", "Redis", "SQLite",
+    "!Oracle|Oracle DB|Oracle Database", "NoSQL", "Elasticsearch", "Cassandra", "DynamoDB",
+    "Firebase", "SQL Server|MSSQL|Microsoft SQL Server",
+    "Vector Databases|vector database|vector db", "DBMS|Database Management"
+  ],
+  "cloud_devops": [
+    "AWS|Amazon Web Services", "Azure|Microsoft Azure", "GCP|Google Cloud|Google Cloud Platform",
+    "Docker", "Kubernetes|K8s", "Terraform", "Ansible", "Jenkins",
+    "CI/CD|CICD|continuous integration", "GitHub Actions", "Linux|Unix", "Git", "GitHub",
+    "GitLab", "Bitbucket", "Nginx", "Prometheus", "Grafana", "DevOps", "Serverless"
+  ],
+  "data_ml": [
+    "Machine Learning|!ML", "Deep Learning", "NLP|Natural Language Processing",
+    "Computer Vision", "Artificial Intelligence|!AI", "Generative AI|GenAI|!Gen AI",
+    "LLM|LLMs|Large Language Models", "!RAG|Retrieval-Augmented Generation",
+    "Pandas", "NumPy", "scikit-learn|sklearn|scikit learn", "TensorFlow", "PyTorch", "Keras",
+    "spaCy", "NLTK", "Hugging Face|HuggingFace", "LangChain", "OpenCV", "Matplotlib",
+    "Seaborn", "Jupyter|Jupyter Notebook", "Statistics|statistical analysis",
+    "Data Analysis|Data Analytics", "Data Visualization|Data Visualisation",
+    "Power BI|PowerBI", "Tableau", "!Excel|MS Excel|Microsoft Excel|Advanced Excel", "ETL",
+    "Data Engineering", "Data Warehousing|Data Warehouse", "Apache Spark|PySpark|!Spark",
+    "Hadoop", "Kafka|Apache Kafka", "Airflow|Apache Airflow", "Snowflake", "dbt",
+    "A/B Testing|AB testing", "Prompt Engineering", "MLOps", "Big Data|BigData",
+    "Transformers|Hugging Face Transformers",
+    "Fine-Tuning|fine tuning|finetuning",
+    "Feature Engineering",
+    "Data Cleaning|Data Preprocessing",
+    "Pinecone", "FAISS",
+    "GPT|ChatGPT|OpenAI",
+    "LLaMA|Llama",
+    "Amazon SageMaker|SageMaker|AWS SageMaker",
+    "Vertex AI|GCP Vertex AI",
+    "Azure ML|Azure Machine Learning"
+  ],
+  "tool": [
+    "Jira", "Postman", "Selenium", "Pytest", "JUnit", "Figma", "Swagger|OpenAPI",
+    "Confluence", "Maven", "Gradle", "npm", "Webpack", "Cypress", "Playwright",
+    "Unit Testing|unit tests|unit test", "Test Automation|automation testing|automated testing",
+    "Manual Testing"
+  ],
+  "concept": [
+    "REST APIs|REST API|RESTful|RESTful APIs|RESTful services|!REST", "GraphQL",
+    "Microservices|microservice", "gRPC", "WebSockets|WebSocket",
+    "Data Structures|Data Structures and Algorithms|DSA|data structure", "Algorithms",
+    "OOP|OOPs|Object-Oriented Programming|object oriented programming|Object Oriented Design",
+    "System Design", "Design Patterns", "Agile|Agile methodology|Agile methodologies", "Scrum",
+    "Kanban", "Version Control", "Debugging", "Code Review|code reviews",
+    "Networking|Computer Networks", "Operating Systems",
+    "Cybersecurity|Information Security|Cyber Security", "API Development|API design",
+    "Web Development", "Responsive Design", "UI/UX|UX Design|UI Design", "SEO",
+    "Project Management"
+  ],
+  "soft": [
+    "Communication|communication skills|verbal communication|written communication|verbal and written communication",
+    "Teamwork|team player|team work",
+    "Problem Solving|problem-solving|analytical skills|analytical thinking|critical thinking",
+    "Leadership|leadership skills", "Time Management", "Adaptability",
+    "Attention to Detail", "Presentation Skills"
+  ],
+  "certification": [
+    "AWS Certified Cloud Practitioner|AWS Cloud Practitioner",
+    "AWS Certified Solutions Architect", "Microsoft Azure Fundamentals|AZ-900",
+    "Google Data Analytics Certificate", "PMP|Project Management Professional",
+    "CompTIA Security+|Security+", "Certified Scrum Master|!CSM"
+  ]
+}

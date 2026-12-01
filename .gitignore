@@ -21,3 +21,6 @@ chroma_db/
 # Never commit resumes
 *.pdf
 *.docx
+
+jd.txt
+sample_resume.docx
