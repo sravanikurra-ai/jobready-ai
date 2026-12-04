@@ -70,3 +70,34 @@ def check_rewrite(original: str, rewrite: str) -> list[str]:
             "Claims scope or results the original does not state: " + ", ".join(sorted(risky))
         )
     return problems
+# ---------- guard for longer text (LinkedIn headline / About) ----------
+EXTRA_RISKY = {
+    "certified", "award", "awarded", "winner", "published", "patent", "patented",
+    "founder", "cofounder", "expert", "seasoned", "proven", "senior", "specialist",
+}
+ALL_RISKY_STEMS = RISKY_STEMS | {stem(w) for w in EXTRA_RISKY}
+
+
+def unsupported_claims(facts: str, text: str) -> list[str]:
+    """Problems in `text` compared with ALL the facts the student supplied.
+
+    Unlike check_rewrite (one bullet vs one rewrite), a headline or About is written
+    from the whole profile, so the reference is every fact we have.
+    """
+    problems: list[str] = []
+
+    new_numbers = _numbers(text) - _numbers(facts)
+    if new_numbers:
+        problems.append("Contains numbers not in your text: " + ", ".join(sorted(new_numbers)))
+
+    new_skills = {n for n, _ in find_skills(text)} - {n for n, _ in find_skills(facts)}
+    if new_skills:
+        problems.append("Mentions skills not in your text: " + ", ".join(sorted(new_skills)))
+
+    fact_stems = {stem(w) for w in _words(facts)}
+    risky = {w for w in _words(text) if stem(w) in ALL_RISKY_STEMS and stem(w) not in fact_stems}
+    if risky:
+        problems.append(
+            "Claims scope, status or results your text does not state: " + ", ".join(sorted(risky))
+        )
+    return problems

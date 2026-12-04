@@ -9,6 +9,7 @@ from app.config import get_settings
 from app.schemas.ats import ATSReport
 from app.schemas.gap import Roadmap
 from app.schemas.jd import ParsedJD
+from app.schemas.linkedin import LinkedInReview
 from app.schemas.resume import ParsedResume
 
 _ID_RE = re.compile(r"^[0-9a-f]{32}$")
@@ -139,3 +140,30 @@ def delete_roadmap(roadmap_id: str) -> bool:
 
 def delete_roadmaps_for_resume(resume_id: str) -> int:
     return _delete_for_resume(ROAD_PREFIX, resume_id)
+
+# ---------- LinkedIn reviews ----------
+LI_PREFIX = "li_"
+
+
+def save_linkedin(review: LinkedInReview) -> None:
+    path = _path(review.review_id, LI_PREFIX)
+    path.write_text(review.model_dump_json(indent=2), encoding="utf-8")
+
+
+def load_linkedin(review_id: str) -> LinkedInReview | None:
+    path = _path(review_id, LI_PREFIX)
+    if not path.exists():
+        return None
+    return LinkedInReview.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def delete_linkedin(review_id: str) -> bool:
+    path = _path(review_id, LI_PREFIX)
+    if path.exists():
+        path.unlink()
+        return True
+    return False
+
+
+def delete_linkedin_for_resume(resume_id: str) -> int:
+    return _delete_for_resume(LI_PREFIX, resume_id)
