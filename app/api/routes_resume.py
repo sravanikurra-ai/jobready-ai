@@ -63,7 +63,9 @@ def delete_resume(resume_id: ResumeId) -> dict:
         raise HTTPException(status_code=404, detail="Resume not found.")
     reports = storage.delete_reports_for_resume(resume_id)
     roadmaps = storage.delete_roadmaps_for_resume(resume_id)
+    questions = storage.delete_questions_for_resume(resume_id)
     logger.info(
-        "Deleted resume id=%s (and %d ATS reports, %d roadmaps)", resume_id, reports, roadmaps
+        "Deleted resume id=%s (and %d ATS reports, %d roadmaps, %d question sets)",
+        resume_id, reports, roadmaps, questions,
     )
     return {"deleted": True}

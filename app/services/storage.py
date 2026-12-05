@@ -8,6 +8,7 @@ from pathlib import Path
 from app.config import get_settings
 from app.schemas.ats import ATSReport
 from app.schemas.gap import Roadmap
+from app.schemas.interview import QuestionSet
 from app.schemas.jd import ParsedJD
 from app.schemas.resume import ParsedResume
 
@@ -139,4 +140,31 @@ def delete_roadmap(roadmap_id: str) -> bool:
 
 def delete_roadmaps_for_resume(resume_id: str) -> int:
     return _delete_for_resume(ROAD_PREFIX, resume_id)
+
+# ---------- interview question sets ----------
+QS_PREFIX = "qs_"
+
+
+def save_questions(question_set: QuestionSet) -> None:
+    path = _path(question_set.set_id, QS_PREFIX)
+    path.write_text(question_set.model_dump_json(indent=2), encoding="utf-8")
+
+
+def load_questions(set_id: str) -> QuestionSet | None:
+    path = _path(set_id, QS_PREFIX)
+    if not path.exists():
+        return None
+    return QuestionSet.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def delete_questions(set_id: str) -> bool:
+    path = _path(set_id, QS_PREFIX)
+    if path.exists():
+        path.unlink()
+        return True
+    return False
+
+
+def delete_questions_for_resume(resume_id: str) -> int:
+    return _delete_for_resume(QS_PREFIX, resume_id)
 
