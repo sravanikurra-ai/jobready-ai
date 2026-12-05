@@ -10,6 +10,7 @@ from app.schemas.ats import ATSReport
 from app.schemas.gap import Roadmap
 from app.schemas.interview import QuestionSet
 from app.schemas.jd import ParsedJD
+from app.schemas.mock import MockSession
 from app.schemas.resume import ParsedResume
 
 _ID_RE = re.compile(r"^[0-9a-f]{32}$")
@@ -168,3 +169,29 @@ def delete_questions(set_id: str) -> bool:
 def delete_questions_for_resume(resume_id: str) -> int:
     return _delete_for_resume(QS_PREFIX, resume_id)
 
+# ---------- mock interview sessions ----------
+MOCK_PREFIX = "mi_"
+
+
+def save_mock(session: MockSession) -> None:
+    path = _path(session.session_id, MOCK_PREFIX)
+    path.write_text(session.model_dump_json(indent=2), encoding="utf-8")
+
+
+def load_mock(session_id: str) -> MockSession | None:
+    path = _path(session_id, MOCK_PREFIX)
+    if not path.exists():
+        return None
+    return MockSession.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def delete_mock(session_id: str) -> bool:
+    path = _path(session_id, MOCK_PREFIX)
+    if path.exists():
+        path.unlink()
+        return True
+    return False
+
+
+def delete_mock_for_resume(resume_id: str) -> int:
+    return _delete_for_resume(MOCK_PREFIX, resume_id)

@@ -10,6 +10,7 @@ from app.api.routes_gap import router as gap_router
 from app.api.routes_health import router as health_router
 from app.api.routes_interview import router as interview_router
 from app.api.routes_jd import router as jd_router
+from app.api.routes_mock import router as mock_router
 from app.api.routes_resume import router as resume_router
 from app.api.routes_rewrite import router as rewrite_router
 from app.config import get_settings
@@ -55,6 +56,7 @@ def create_app() -> FastAPI:
     app.include_router(gap_router)
     app.include_router(rewrite_router)
     app.include_router(interview_router)
+    app.include_router(mock_router)
     return app
 
 
