@@ -70,7 +70,7 @@ def check_rewrite(original: str, rewrite: str) -> list[str]:
             "Claims scope or results the original does not state: " + ", ".join(sorted(risky))
         )
     return problems
-# ---------- guard for longer text (LinkedIn headline / About) ----------
+# ---------- guard for longer text (reusable for the mock interview) ----------
 EXTRA_RISKY = {
     "certified", "award", "awarded", "winner", "published", "patent", "patented",
     "founder", "cofounder", "expert", "seasoned", "proven", "senior", "specialist",

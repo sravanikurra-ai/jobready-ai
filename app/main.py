@@ -9,7 +9,6 @@ from app.api.routes_ats import router as ats_router
 from app.api.routes_gap import router as gap_router
 from app.api.routes_health import router as health_router
 from app.api.routes_jd import router as jd_router
-from app.api.routes_linkedin import router as linkedin_router
 from app.api.routes_resume import router as resume_router
 from app.api.routes_rewrite import router as rewrite_router
 from app.config import get_settings
@@ -54,7 +53,6 @@ def create_app() -> FastAPI:
     app.include_router(ats_router)
     app.include_router(gap_router)
     app.include_router(rewrite_router)
-    app.include_router(linkedin_router)
     return app
 
 

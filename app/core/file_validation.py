@@ -6,6 +6,7 @@ import zipfile
 MAX_UNZIPPED_BYTES = 50 * 1024 * 1024  # protects against zip bombs
 
 
+
 class FileValidationError(Exception):
     def __init__(self, message: str, status_code: int = 400):
         super().__init__(message)
@@ -48,3 +49,4 @@ def _check_docx(content: bytes) -> None:
                 raise FileValidationError("DOCX contents are too large.", 413)
     except zipfile.BadZipFile as exc:
         raise FileValidationError("This file is not a real DOCX.", 415) from exc
+
